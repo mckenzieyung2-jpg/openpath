@@ -7,7 +7,7 @@ Instead of only helping you find a project folder, it helps you jump directly in
 它不只是帮你“找到项目目录”，而是帮你直接进入下一步真正要去的位置：终端、编辑器、关键入口，以及本地运行环境。
 
 ---
-
+![demo](assets/openpath-dashboard-overview.png)
 ## Why OpenPath / 为什么做 OpenPath
 
 In everyday local development, “finding the project” is usually only the first step.  
