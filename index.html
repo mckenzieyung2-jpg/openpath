@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenPath Launcher Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar glass-panel">
+      <div class="brand-cluster">
+        <div class="brand-mark">OP</div>
+        <div>
+          <div class="brand-name">OpenPath</div>
+          <div class="brand-subtitle">Local Workspace Launcher</div>
+        </div>
+      </div>
+
+      <div class="topbar__search search-box">
+        <span>⌕</span>
+        <input id="searchInput" type="text" placeholder="搜索项目、环境、入口，比如 openclaw / config / python" />
+      </div>
+
+      <div class="topbar__actions">
+        <button class="ghost-btn ghost-btn--accent" id="authorizeFolderBtn">授权文件夹</button>
+        <button class="user-chip" type="button">
+          <span class="user-chip__avatar">M</span>
+          <span class="user-chip__label">Launcher Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard-layout">
+      <section class="hero-panel glass-panel">
+        <div class="hero-panel__copy">
+          <div class="hero__badge">OPENPATH / PROJECT LAUNCHER</div>
+          <h1>别再只是找到项目，直接进入该去的位置。</h1>
+          <p>
+            OpenPath 会把本地项目整理成可启动的工作卡片：你可以直接打开终端、激活环境、进入 VS Code，
+            或跳到 README、配置文件、源码目录这些关键入口。
+          </p>
+
+          <div class="hero-actions">
+            <button id="refreshBtn" class="primary-btn">重新扫描</button>
+            <button id="manageRootsBtn" class="secondary-btn secondary-btn--wide">管理目录</button>
+          </div>
+        </div>
+
+        <div class="hero-stats-grid">
+          <article class="stat-card stat-card--feature">
+            <span>已识别项目</span>
+            <strong id="statTotal">--</strong>
+            <small>工作区级识别结果</small>
+          </article>
+          <article class="stat-card">
+            <span>Node 项目</span>
+            <strong id="statNode">--</strong>
+            <small>可直接进入 Web / Tooling 工作流</small>
+          </article>
+          <article class="stat-card">
+            <span>Python 项目</span>
+            <strong id="statPython">--</strong>
+            <small>支持环境激活与脚本入口</small>
+          </article>
+          <article class="stat-card stat-card--actionable">
+            <span>关键入口</span>
+            <strong id="statEntries">--</strong>
+            <small>README / Config / Src / Tests</small>
+          </article>
+        </div>
+      </section>
+
+      <aside class="sidebar-column">
+        <section class="glass-panel sidebar-card">
+          <div class="sidebar-card__head">
+            <div>
+              <div class="section-eyebrow">扫描目录</div>
+              <h2>当前工作范围</h2>
+            </div>
+          </div>
+          <div class="roots-list" id="rootsList"></div>
+          <p class="sidebar-note" id="statusLine">正在连接本地扫描服务…</p>
+        </section>
+
+        <section class="glass-panel sidebar-card">
+          <div class="sidebar-card__head">
+            <div>
+              <div class="section-eyebrow">筛选</div>
+              <h2>启动视图</h2>
+            </div>
+          </div>
+          <div class="quick-filters toolbar__actions toolbar__actions--stacked">
+            <button class="ghost-btn active" data-filter="all">全部项目</button>
+            <button class="ghost-btn" data-filter="recent">最近打开</button>
+            <button class="ghost-btn" data-filter="favorite">收藏项目</button>
+            <button class="ghost-btn" data-filter="node">Node</button>
+            <button class="ghost-btn" data-filter="python">Python</button>
+            <button class="ghost-btn" data-filter="agent">Agent</button>
+          </div>
+        </section>
+
+        <section class="glass-panel sidebar-card sidebar-card--highlight">
+          <div class="section-eyebrow">当前模式</div>
+          <h2>项目启动器</h2>
+          <p>
+            这不是目录跳转器，而是工作区入口台：重点不是“路径在哪”，而是“你下一步该点哪里”。
+          </p>
+        </section>
+      </aside>
+
+      <section class="content-column">
+        <section class="glass-panel section-card section-card--focus">
+          <div class="section-head section-head--with-meta">
+            <div>
+              <div class="section-eyebrow">继续工作</div>
+              <h2>最近项目</h2>
+            </div>
+            <div class="section-meta">从上次中断的地方回来</div>
+          </div>
+          <div class="mini-grid" id="recentGrid"></div>
+        </section>
+
+        <section class="glass-panel section-card section-card--focus">
+          <div class="section-head section-head--with-meta">
+            <div>
+              <div class="section-eyebrow">固定入口</div>
+              <h2>收藏项目</h2>
+            </div>
+            <div class="section-meta">把高频工作区钉住</div>
+          </div>
+          <div class="mini-grid" id="favoriteGrid"></div>
+        </section>
+
+        <section class="glass-panel section-card section-card--large">
+          <div class="section-head section-head--with-meta">
+            <div>
+              <div class="section-eyebrow">主工作台</div>
+              <h2>项目启动与关键入口</h2>
+            </div>
+            <div class="section-meta" id="resultCount">-- 个结果</div>
+          </div>
+          <div class="card-grid" id="cardGrid"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
