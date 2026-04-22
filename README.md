@@ -8,19 +8,6 @@ It helps you jump directly into the right project, terminal, editor, key entry p
 
 ---
 
-## Screenshots / 截图
-
-Place your screenshots in `assets/` under the repository root.
-请将截图放在仓库根目录下的 `assets/` 文件夹中。
-
-Recommended filenames / 推荐文件名：
-
-- `assets/openpath-dashboard-overview.png`
-- `assets/openpath-project-card.png`
-- `assets/openpath-terminal-action.png`
-
-After you add the files, GitHub will render them automatically.
-截图文件放进去之后，GitHub 会自动显示。
 
 ### Dashboard Overview / 工作台总览
 
