@@ -1,9 +1,9 @@
 # OpenPath
 
-**OpenPath** is a local-first workspace launcher prototype for developers.
+**OpenPath** is a local-first workspace launcher prototype for developers.（the current version is macOS-first ）
 It helps you jump directly into the right project, terminal, editor, key entry points, and local environment.
 
-**OpenPath** 是一个面向开发者的本地优先工作区启动器原型。
+**OpenPath** 是一个面向开发者的本地优先工作区启动器原型。（但当前版本优先支持macOS）
 它不只是帮你“找到项目目录”，而是帮你直接进入下一步真正要去的位置：终端、编辑器、关键入口，以及本地运行环境。
 
 ---
